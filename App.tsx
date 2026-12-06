@@ -12,6 +12,7 @@ import OutputDisplay from './components/OutputDisplay';
 import ConversionSteps from './components/ConversionSteps';
 import HistoryPanel from './components/HistoryPanel';
 import ThemeToggle from './components/ThemeToggle';
+import Logo from './components/Logo';
 import {
   convert,
   formatForBase,
@@ -153,23 +154,25 @@ const App = () => {
 
   return (
     <div className="container mx-auto max-w-5xl space-y-6 p-4 md:p-6">
-      <header className="flex flex-col gap-4 text-center sm:flex-row sm:items-start sm:justify-between sm:text-left">
-        <div>
-          <h1 className="text-3xl font-bold text-sky-700 md:text-4xl lg:text-5xl dark:text-sky-400">
-            Kalkulator Konversi Bilangan
-          </h1>
-          <p className="mt-2 text-lg text-slate-600 dark:text-slate-400">
-            Konversi angka antar sistem Biner, Oktal, Desimal, dan Heksadesimal.
-          </p>
-        </div>
-        <div className="self-center sm:self-start">
+      <header className="space-y-3">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <Logo className="h-10 w-10 shrink-0 sm:h-12 sm:w-12" />
+            <h1 className="font-heading text-2xl font-bold leading-tight text-sky-700 sm:text-3xl md:text-4xl lg:text-5xl dark:text-sky-400">
+              Kalkulator Konversi Bilangan
+            </h1>
+          </div>
           <ThemeToggle />
         </div>
+        <p className="max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base lg:text-lg dark:text-slate-400">
+          Konversi biner, oktal, desimal, dan heksadesimal dengan presisi tak terbatas, mode
+          two&apos;s complement, dan langkah perhitungan.
+        </p>
       </header>
 
       <main className="grid gap-6 lg:grid-cols-2 lg:items-start">
         <div className="contents lg:flex lg:flex-col lg:gap-6">
-          <div className="order-1">
+          <div className="order-1 min-w-0">
             <NumberInput
               inputValue={inputValue}
               inputBase={inputBase}
@@ -187,7 +190,7 @@ const App = () => {
             />
           </div>
 
-          <div className="order-4">
+          <div className="order-4 min-w-0">
             <HistoryPanel
               entries={history}
               onRestore={handleRestore}
@@ -199,7 +202,7 @@ const App = () => {
         </div>
 
         <div className="contents lg:flex lg:flex-col lg:gap-6">
-          <div className="order-2">
+          <div className="order-2 min-w-0">
             <OutputDisplay
               result={result}
               settings={settings}
@@ -215,13 +218,13 @@ const App = () => {
             />
           </div>
 
-          <div className="order-3">
+          <div className="order-3 min-w-0">
             <ConversionSteps outcome={outcome} inputBase={inputBase} settings={settings} />
           </div>
         </div>
       </main>
 
-      <footer className="mt-8 pb-4 text-center text-sm text-slate-500 dark:text-slate-400">
+      <footer className="mt-8 pb-4 text-center text-xs text-slate-500 sm:text-sm dark:text-slate-400">
         <p>
           &copy; {new Date().getFullYear()} Kalkulator Konversi Bilangan | Dibuat oleh{' '}
           <a
@@ -233,7 +236,7 @@ const App = () => {
             Thoha Firdaus
           </a>
         </p>
-        <p className="mt-1 text-xs">
+        <p className="mt-1 text-[11px] text-slate-500 sm:text-xs dark:text-slate-400">
           Basis aktif: {BASE_LABEL[inputBase]} ({inputBase}) · Riwayat tersimpan lokal di browser.
         </p>
       </footer>

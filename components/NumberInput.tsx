@@ -34,7 +34,7 @@ const NumberInput = ({
   const range = twoComplementRange(bitWidth);
 
   return (
-    <section className="w-full space-y-6 rounded-xl border border-slate-200 bg-white p-6 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-2xl">
+    <section className="w-full space-y-6 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-2xl">
       <div>
         <label
           htmlFor="numberInput"

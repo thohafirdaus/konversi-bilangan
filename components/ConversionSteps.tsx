@@ -37,7 +37,7 @@ const ConversionSteps = ({ outcome, inputBase, settings }: ConversionStepsProps)
         onToggle={(event) => setOpen(event.currentTarget.open)}
         className="group"
       >
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
+        <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 sm:p-6 focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
           <div>
             <h2 className="text-xl font-semibold text-sky-700 dark:text-sky-400">
               Langkah Konversi
@@ -59,7 +59,7 @@ const ConversionSteps = ({ outcome, inputBase, settings }: ConversionStepsProps)
           </svg>
         </summary>
 
-        <div className="space-y-5 border-t border-slate-200 p-6 dark:border-slate-700">
+        <div className="space-y-5 border-t border-slate-200 p-4 sm:p-6 dark:border-slate-700">
           {outcome.status !== 'ok' || !steps ? (
             <p className="text-sm text-slate-500 dark:text-slate-400">
               Masukkan bilangan yang valid untuk melihat langkah-langkahnya.

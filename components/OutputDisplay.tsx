@@ -151,7 +151,7 @@ const OutputDisplay = ({
   shareState,
 }: OutputDisplayProps) => {
   return (
-    <section className="w-full space-y-4 rounded-xl border border-slate-200 bg-white p-6 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-2xl">
+    <section className="w-full space-y-4 rounded-xl border border-slate-200 bg-white p-4 sm:p-6 shadow-lg dark:border-slate-700 dark:bg-slate-800 dark:shadow-2xl">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold text-sky-700 dark:text-sky-400">Hasil Konversi:</h2>
