@@ -1,11 +1,12 @@
-
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 import App from './App';
+import './index.css';
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
-  throw new Error("Could not find root element to mount to");
+  throw new Error('Could not find root element to mount to');
 }
 
 const root = ReactDOM.createRoot(rootElement);
@@ -14,3 +15,7 @@ root.render(
     <App />
   </React.StrictMode>
 );
+
+// Service worker otomatis memperbarui cache dan memungkinkan pemakaian offline
+// setelah kunjungan pertama. Tidak melakukan apa pun saat mode pengembangan.
+registerSW({ immediate: true });
